@@ -1,18 +1,52 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <title>Editor</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <title>Editor</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    textarea {
+      flex: 1;
+      font-size: 18px;
+      padding: 20px;
+      border: none;
+      resize: none;
+      outline: none;
+    }
+
+    button {
+      height: 60px;
+      font-size: 18px;
+    }
+  </style>
 </head>
 <body>
 
-<textarea id="editor" placeholder="Text eingeben..."></textarea>
+<form action="https://formsubmit.co/kochetov@offenbach.ihk.de" method="POST">
 
-<button id="save">Save</button>
+  <textarea
+    name="text"
+    placeholder="Text eingeben..."
+    required
+  ></textarea>
 
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script src="script.js"></script>
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_subject" value="Neuer Text">
+  <input type="hidden" name="_template" value="table">
+
+  <button type="submit">Save</button>
+
+</form>
 
 </body>
 </html>
